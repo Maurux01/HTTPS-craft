@@ -1,0 +1,3 @@
+/:code.svg /img/:code.svg 200
+/:code.png /img/:code.png 200
+/:code /img/:code.png 200

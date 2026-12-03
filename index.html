@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>http.craft – Códigos HTTP versión Minecraft</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#e9e2d0;--card:#fff9ea;--ink:#2a2118;--mut:#6b5a45;--line:#2a2118;--accent:#4caf3a;--ov:rgba(0,0,0,.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1812;--card:#2d251b;--ink:#f3ead7;--mut:#b6a68c;--line:#000;--accent:#6fd25a}}
+:root[data-theme="dark"]{--bg:#1d1812;--card:#2d251b;--ink:#f3ead7;--mut:#b6a68c;--line:#000;--accent:#6fd25a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Press Start 2P",ui-monospace,Consolas,monospace;font-size:11px;line-height:1.7;padding:20px 16px 40px}
+header{max-width:1000px;margin:0 auto 20px;text-align:center}
+h1{font-size:clamp(18px,4vw,28px);margin:10px 0;color:var(--accent);text-shadow:3px 3px 0 var(--line)}
+p.sub{color:var(--mut);margin:0 0 16px}
+input{width:100%;max-width:420px;padding:12px;font:inherit;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:0;outline:none}
+input:focus{border-color:var(--accent)}
+main{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.card{background:var(--card);border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);padding:12px;cursor:pointer;text-align:center;color:var(--ink);font:inherit;transition:transform .08s}
+.card:hover,.card:focus-visible{transform:translate(-2px,-2px);outline:3px solid var(--accent)}
+.card svg{width:96px;height:96px;display:block;margin:0 auto 8px;image-rendering:pixelated}
+.card b{display:block;font-size:18px}
+.card span{display:block;color:var(--mut);font-size:9px}
+.c1 b{color:#3b8fd9}.c2 b{color:#3aa83a}.c3 b{color:#a45bd6}.c4 b{color:#d98a1c}.c5 b{color:#d33}
+#ov{position:fixed;inset:0;background:var(--ov);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+#ov.on{display:flex}
+.modal{background:var(--card);border:4px solid var(--line);box-shadow:8px 8px 0 var(--line);max-width:420px;width:100%;padding:20px;text-align:center;max-height:100%;overflow:auto}
+.modal svg{width:min(60vw,240px);height:auto;aspect-ratio:1;image-rendering:pixelated}
+.modal h2{font-size:24px;margin:12px 0 4px}
+.modal p{color:var(--mut);margin:8px 0 14px}
+button.b{font:inherit;padding:10px 12px;margin:3px;background:var(--accent);color:#111;border:3px solid var(--line);cursor:pointer}
+button.b.g{background:var(--card);color:var(--ink)}
+#empty{display:none;text-align:center;color:var(--mut);margin-top:30px}
+footer{text-align:center;color:var(--mut);margin-top:34px;font-size:9px}
+</style>
+</head>
+<body>
+<header>
+  <h1>⛏ http.craft</h1>
+  <p class="sub">Códigos de estado HTTP, versión Minecraft</p>
+  <input id="q" type="search" placeholder="Busca: 404, creeper, portal…" aria-label="Buscar">
+</header>
+<main id="grid"></main>
+<div id="empty">Nada por aquí… ¡Error 404 en tu búsqueda!</div>
+<div id="ov"><div class="modal" id="modal"></div></div>
+<footer>API: /404 · /404.svg · /404.png · /codes.json · Pixel art generado con código · Proyecto de fans, no afiliado a Mojang</footer>
+<script>
+var PAL={G:'#4caf3a',g:'#2f7d22',K:'#111',B:'#7a4a21',D:'#a8692f',Y:'#f5d442',R:'#d33',W:'#eee',H:'#4a2f17',S:'#c68e6a',E:'#3d5bd6',P:'#8a2be2',Q:'#c77dff',M:'#f0f',A:'#888',a:'#666',N:'#aaa',C:'#444',U:'#2b6cf0',L:'#9a9a9a',Z:'#0f5a4a',z:'#2fae8a',l:'#8ee060',O:'#e8821e',T:'#4de0e0',I:'#d8d8d8',e:'#17dd62',x:'#0a8a3a'};
+var ICONS={
+steve:["HHHHHHHH","HHHHHHHH","HSSSSSSH","SWESSEWS","SSSSSSSS","SSSHHSSS","SSHHHHSS","SSSSSSSS"],
+creeper:["GGgGGGgG","GGGGGgGG","GKKGGKKG","GKKGGKKG","GGGKKGGG","GGKKKKGG","GgKKKKGg","GGKGGKGG"],
+chest:["BBBBBBBB","BDDDDDDB","BDDDDDDB","BBBYYBBB","BDDYYDDB","BDDDDDDB","BDDDDDDB","BBBBBBBB"],
+tnt:["RRRRRRRR","RRRRRRRR","WWWWWWWW","WKKWKWKW","WWKWKWKW","WWKWKWKW","WWWWWWWW","RRRRRRRR"],
+cauldron:["LLLLLLLL","LUUUUUUL","LLUUUULL","LLLLLLLL","LLLLLLLL","LLLLLLLL","LLLLLLLL","L.LLLL.L"],
+pickaxe:["..TTTT..",".TWTTTT.","TT..BTTT","T..B...T","..B.....",".B......","B.......","........"],
+pearl:["..ZZZZ..",".ZGGGGZ.","ZGGzGGGZ","ZGGGGGGZ","ZGGGGzGZ","ZGGGGGGZ",".ZGGGGZ.","..ZZZZ.."],
+compass:["..CCCC..",".CWWWRC.","CWWWRRWC","CWWRRWWC","CWRRWWWC","CWWWWWWC",".CWWWWC.","..CCCC.."],
+map:["DDDDDDDD","DWWWWWWD","DWGGWWWD","DWGGGWUD","DWWGWUUD","DWWWWUUD","DWWWWWWD","DDDDDDDD"],
+sign:["BBBBBBBB","BDDDDDDB","BDKKKKDB","BDDDDDDB","BDKKKDDB","BBBBBBBB","...BB...","...BB..."],
+crafting:["HHHHHHHH","HDDHHDDH","HDDHHDDH","HHHHHHHH","BBBBBBBB","BKBKBKBB","BBBBBBBB","BBBBBBBB"],
+check:["........",".......l","......ll","l....ll.","ll..ll..",".llll...","..ll....","........"],
+bucket:[".N....N.",".N....N.",".NNNNNN.","..N..N..","..N..N..","..NNNN..","........","........"],
+lava:[".N....N.",".N....N.",".NOOOON.","..OYYO..","..OOOO..","..NOON..","..NNNN..","........"],
+bread:["........","..DDDD..",".DOOOOD.","DOOOOOOD","DOOOOOOD",".DDDDDD.","........","........"],
+clock:["..YYYY..",".YWWWWY.","YWWWKWWY","YWWWKWWY","YWWKKWWY","YWWWWWWY",".YWWWWY.","..YYYY.."],
+barrier:["..RRRR..",".R....R.","R.....RR","R....R.R","R...R..R","R..R...R",".RR...R.","..RRRR.."],
+key:["..YYY...",".Y...Y..",".Y...Y..","..YYY...","...Y....","...YY...","...Y....","...YY..."],
+sword:["......NN",".....NNN","....NNN.","N..NNN..","NNNNN...",".NNN....",".BN.....","B..N...."],
+bed:["........","WWW.....","WWWRRRRR","WWWRRRRR","BBBBBBBB","B......B","........","........"],
+diamond:["...TT...","..TTTT..",".TTWTTT.","TTTTTTTT",".TTTTTT.","..TTTT..","...TT...","........"],
+skeleton:["NNNNNNNN","NNNNNNNN","NKKNNKKN","NKKNNKKN","NNNKKNNN","NNNNNNNN","NKNKNKNK","NNNNNNNN"],
+door:["NNNNNNNN","NWWNNWWN","NWWNNWWN","NNNNNNNN","NWWNNWWN","NWWNNKNN","NWWNNWWN","NNNNNNNN"],
+furnace:["LLLLLLLL","LCCCCCCL","LCKKKKCL","LCKKKKCL","LCCCCCCL","LLLLLLLL","LLLLLLLL","LLLLLLLL"],
+minecart:["........","N......N","N......N","NNNNNNNN",".NNNNNN.",".KK..KK.","........","........"],
+hopper:["NNNNNNNN","NCCCCCCN",".NCCCCN.","..NCCN..","..NCCN..","...NN...","...NN...","........"],
+torch:["...YY...","..YOOY..","..YOOY..","...OO...","...BB...","...BB...","...BB...","...BB..."],
+emerald:["...ee...","..eeee..",".eeeeex.","eeeeeexx",".eeeexx.","..exxx..","...xx...","........"],
+lever:[".....BB.","....BB..","...BB...","..BB....","CCCCCCCC","CCCCCCCC","CCCCCCCC","........"],
+eyes:["KKKKKKKK","KKKKKKKK","KKKKKKKK","KMMKKMMK","KQQKKQQK","KKKKKKKK","KKKKKKKK","KKKKKKKK"],
+anvil:["NNNNNNNN","NNNNNNNN",".CCCCCC.","..CCCC..","..CCCC..",".CCCCCC.","CCCCCCCC","CCCCCCCC"],
+command:["DDDDDDDD","DOOOOOOD","DOYOOYOD","DOOYYOOD","DOOYYOOD","DOYOOYOD","DOOOOOOD","DDDDDDDD"],
+villager:["BBBBBBBB","SSSSSSSS","SWGSSGWS","SSSSSSSS","SSSDDSSS","SSSDDSSS","SSSSSSSS","BBBBBBBB"],
+cobweb:["W..W..W.",".W.W.W..","..WWW...","WWWWWWWW","..WWW...",".W.W.W..","W..W..W.","...W...."],
+enderchest:["ZZZZZZZZ","ZKKKKKKZ","ZKKKKKKZ","ZZZzzZZZ","ZKKzzKKZ","ZKKKKKKZ","ZKKKKKKZ","ZZZZZZZZ"]
+};
+var IC={100:'torch',101:'pearl',201:'crafting',202:'emerald',204:'bucket',206:'bread',302:'compass',304:'clock',307:'map',308:'sign',400:'barrier',401:'key',405:'lever',410:'eyes',408:'bed',413:'anvil',429:'skeleton',451:'door',501:'command',502:'minecart',503:'villager',504:'cobweb',507:'enderchest'};
+function rnd(seed){var s=seed*9301+49297;return function(){s=(s*9301+49297)%233280;return s/233280}}
+function grid(icon,seed){
+  if(ICONS[icon])return ICONS[icon];
+  var r=rnd(seed),g=[];
+  for(var y=0;y<8;y++){var row='';for(var x=0;x<8;x++){
+    if(icon==='missing')row+=((x>>2)+(y>>2))%2?'K':'M';
+    else if(icon==='bedrock'){var v=r();row+=v<.25?'K':v<.5?'a':v<.8?'C':'A'}
+    else if(icon==='portal'){var e=x==0||y==0||x==7||y==7;row+=e?'K':(r()<.3?'Q':'P')}
+    else{var v2=r();row+=v2<.08?'Q':v2<.12?'P':'K'}
+  }g.push(row)}
+  return g;
+}
+function svg(icon,seed){
+  var g=grid(icon,seed),o='<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">';
+  g.forEach(function(row,y){for(var x=0;x<8;x++){var c=PAL[row[x]];if(c)o+='<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+c+'"/>'}});
+  return o+'</svg>';
+}
+var D=[
+[100,"Continue","Sigue adelante: la antorcha ilumina el camino, envía el resto.","steve"],
+[101,"Switching Protocols","Cambiando de dimensión… sujétate fuerte.","portal"],
+[200,"OK","Cofre abierto y todo en orden. ¡Loot conseguido!","chest"],
+[201,"Created","Has colocado un bloque nuevo. Recurso creado.","steve"],
+[202,"Accepted","Tu petición fue aceptada y se está crafteando.","steve"],
+[204,"No Content","Todo bien, pero el cofre está vacío.","end"],
+[206,"Partial Content","Solo recibiste parte del botín.","chest"],
+[301,"Moved Permanently","El recurso ahora vive en otra dimensión, para siempre.","portal"],
+[302,"Found","Te teletransportaron temporalmente a otro sitio.","portal"],
+[304,"Not Modified","Nada cambió: el reloj marca la misma hora. Usa tu caché.","bedrock"],
+[307,"Temporary Redirect","Portal temporal: mantén el mismo método.","portal"],
+[308,"Permanent Redirect","Portal permanente: mantén el mismo método.","portal"],
+[400,"Bad Request","Receta inválida: esa petición no se puede craftear.","missing"],
+[401,"Unauthorized","Necesitas la llave correcta para abrir esto.","bedrock"],
+[403,"Forbidden","Es bedrock: sabes dónde está, pero no puedes romperlo.","bedrock"],
+[404,"Not Found","Textura no encontrada: el clásico morado y negro.","missing"],
+[405,"Method Not Allowed","Eso no se puede hacer con ese método (ni con esa herramienta).","creeper"],
+[408,"Request Timeout","Te quedaste AFK y el servidor te echó.","end"],
+[409,"Conflict","Dos jugadores intentaron poner un bloque en el mismo sitio.","tnt"],
+[410,"Gone","Desapareció en el Vacío del End. No vuelve.","end"],
+[413,"Payload Too Large","Demasiado peso: esa carga es un yunque.","chest"],
+[418,"I’m a teapot","Soy un caldero, no puedo preparar café.","cauldron"],
+[429,"Too Many Requests","Demasiados mobs a la vez: ¡para el spam!","creeper"],
+[451,"Unavailable For Legal Reasons","Zona protegida por razones legales.","bedrock"],
+[500,"Internal Server Error","¡Un creeper explotó dentro del servidor!","creeper"],
+[501,"Not Implemented","Esa función aún no existe en esta versión del juego.","missing"],
+[502,"Bad Gateway","El minecart descarriló a mitad del túnel.","portal"],
+[503,"Service Unavailable","El aldeano no tiene stock ahora. Vuelve luego.","tnt"],
+[504,"Gateway Timeout","Te quedaste atrapado en una telaraña esperando respuesta.","end"],
+[507,"Insufficient Storage","Se acabó el espacio en los cofres.","chest"]
+];
+var grid_el=document.getElementById('grid'),ov=document.getElementById('ov'),modal=document.getElementById('modal'),q=document.getElementById('q'),empty=document.getElementById('empty');
+function render(f){
+  f=(f||'').toLowerCase().trim();var n=0,h='';
+  D.forEach(function(d,i){
+    if(f&&(d[0]+' '+d[1]+' '+d[2]+' '+d[3]).toLowerCase().indexOf(f)<0)return;
+    n++;
+    h+='<button class="card c'+String(d[0])[0]+'" data-i="'+i+'">'+svg(IC[d[0]]||d[3],d[0])+'<b>'+d[0]+'</b><span>'+d[1]+'</span></button>';
+  });
+  grid_el.innerHTML=h;empty.style.display=n?'none':'block';
+}
+function open(code,push){
+  var d=D.filter(function(x){return x[0]==code})[0];if(!d)return;
+  modal.innerHTML=svg(IC[d[0]]||d[3],d[0])+'<h2>'+d[0]+'</h2><b>'+d[1]+'</b><p>'+d[2]+'</p><button class="b" id="cp">Copiar enlace</button><button class="b g" id="cl">Cerrar</button>';
+  ov.classList.add('on');
+  if(push)try{location.hash=d[0]}catch(e){}
+  document.getElementById('cl').onclick=close;
+  document.getElementById('cp').onclick=function(){
+    var u=location.href.split('#')[0]+'#'+d[0],b=this;
+    try{navigator.clipboard.writeText(u).then(function(){b.textContent='¡Copiado!'},function(){b.textContent=u})}catch(e){b.textContent=u}
+  };
+}
+function close(){ov.classList.remove('on');try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}}
+grid_el.addEventListener('click',function(e){var c=e.target.closest('.card');if(c)open(D[c.dataset.i][0],true)});
+ov.addEventListener('click',function(e){if(e.target===ov)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+q.addEventListener('input',function(){render(q.value)});
+function route(){var h=location.hash.slice(1);if(/^\d{3}$/.test(h))open(h,false);else ov.classList.remove('on')}
+window.addEventListener('hashchange',route);
+render();route();
+</script>
+</body>
+</html>

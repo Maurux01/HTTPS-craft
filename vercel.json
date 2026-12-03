@@ -1,0 +1,27 @@
+{
+ "rewrites": [
+  {
+   "source": "/:code(\\d{3}).:ext(svg|png)",
+   "destination": "/img/:code.:ext"
+  },
+  {
+   "source": "/:code(\\d{3})",
+   "destination": "/img/:code.png"
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "Access-Control-Allow-Origin",
+     "value": "*"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=86400"
+    }
+   ]
+  }
+ ]
+}

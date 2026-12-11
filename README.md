@@ -10,38 +10,38 @@
 
 ## Uso rápido
 
-Sustituye `https://http-craft-api.vercel.app` por la URL de tu despliegue.
+**URL base:** `https://https-craft.onrender.com`. Si despliegas en otro dominio, sustituye esta dirección por la URL pública de tu servicio.
 
 ```text
-https://http-craft-api.vercel.app/404
-https://http-craft-api.vercel.app/404.png
-https://http-craft-api.vercel.app/404.svg
-https://http-craft-api.vercel.app/codes.json
+https://https-craft.onrender.com/404
+https://https-craft.onrender.com/404.png
+https://https-craft.onrender.com/404.svg
+https://https-craft.onrender.com/codes.json
 ```
 
 ### HTML
 
 ```html
-<img src="https://http-craft-api.vercel.app/404.png" alt="Error 404" />
+<img src="https://https-craft.onrender.com/404.png" alt="Error 404" />
 ```
 
 ### Markdown
 
 ```markdown
-![Error 404](https://http-craft-api.vercel.app/404.svg)
+![Error 404](https://https-craft.onrender.com/404.svg)
 ```
 
 ### cURL
 
 ```bash
-curl -o 404.png https://http-craft-api.vercel.app/404.png
-curl https://http-craft-api.vercel.app/codes.json
+curl -o 404.png https://https-craft.onrender.com/404.png
+curl https://https-craft.onrender.com/codes.json
 ```
 
 ### JavaScript
 
 ```js
-const response = await fetch('https://http-craft-api.vercel.app/codes.json');
+const response = await fetch('https://https-craft.onrender.com/codes.json');
 
 if (!response.ok) {
   throw new Error(`No se pudo cargar la lista: ${response.status}`);

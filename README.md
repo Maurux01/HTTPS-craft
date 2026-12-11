@@ -6,7 +6,7 @@
 - **Formato adicional:** JSON
 - **Autenticación:** no requiere API key ni registro
 - **Backend:** NestJS
-- **Despliegue:** Vercel serverless o Render
+- **Despliegue:**  Render
 
 ## Uso rápido
 

@@ -40,10 +40,10 @@ lerna-debug.log*
 
 # dotenv environment variable files
 .env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+.env.*
+!.env.example
+!.env.sample
+!.env.template
 
 # temp directory
 .temp
@@ -67,10 +67,6 @@ dist/
 # Logs
 *.log
 npm-debug.log*
-
-# Entorno
-.env
-.env.local
 
 # Sistema
 .DS_Store

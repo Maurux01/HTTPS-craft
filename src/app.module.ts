@@ -1,22 +1,11 @@
 import { Module } from '@nestjs/common';
-import { ServeStaticModule } from '@nestjs/serve-static';
-import { ThrottlerModule } from '@nestjs/throttler';
-import { join } from 'path';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { CodesModule } from './codes/codes.module';
+import { ImagesController } from './images/images.controller';
+import { StatusController } from './status/status.controller';
 
 @Module({
-  imports: [
-    ServeStaticModule.forRoot({
-      rootPath: join(__dirname, '..', 'public'),
-      exclude: ['/api/(.*)'],
-    }),
-    ThrottlerModule.forRoot([{
-      ttl: 60000,
-      limit: 20,
-    }]),
-  ],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [CodesModule],
+  controllers: [ImagesController, StatusController],
+  providers: [],
 })
 export class AppModule {}

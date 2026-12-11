@@ -1,242 +1,242 @@
 [
- {
-  "code": 100,
-  "name": "Continue",
-  "description": "Sigue adelante: la antorcha ilumina el camino, envía el resto.",
-  "icon": "torch",
-  "svg": "/img/100.svg",
-  "png": "/img/100.png"
- },
- {
-  "code": 101,
-  "name": "Switching Protocols",
-  "description": "Cambiando de dimensión… sujétate fuerte.",
-  "icon": "pearl",
-  "svg": "/img/101.svg",
-  "png": "/img/101.png"
- },
- {
-  "code": 200,
-  "name": "OK",
-  "description": "Cofre abierto y todo en orden. ¡Loot conseguido!",
-  "icon": "chest",
-  "svg": "/img/200.svg",
-  "png": "/img/200.png"
- },
- {
-  "code": 201,
-  "name": "Created",
-  "description": "Has colocado un bloque nuevo. Recurso creado.",
-  "icon": "crafting",
-  "svg": "/img/201.svg",
-  "png": "/img/201.png"
- },
- {
-  "code": 202,
-  "name": "Accepted",
-  "description": "Tu petición fue aceptada y se está crafteando.",
-  "icon": "emerald",
-  "svg": "/img/202.svg",
-  "png": "/img/202.png"
- },
- {
-  "code": 204,
-  "name": "No Content",
-  "description": "Todo bien, pero el cofre está vacío.",
-  "icon": "bucket",
-  "svg": "/img/204.svg",
-  "png": "/img/204.png"
- },
- {
-  "code": 206,
-  "name": "Partial Content",
-  "description": "Solo recibiste parte del botín.",
-  "icon": "bread",
-  "svg": "/img/206.svg",
-  "png": "/img/206.png"
- },
- {
-  "code": 301,
-  "name": "Moved Permanently",
-  "description": "El recurso ahora vive en otra dimensión, para siempre.",
-  "icon": "portal",
-  "svg": "/img/301.svg",
-  "png": "/img/301.png"
- },
- {
-  "code": 302,
-  "name": "Found",
-  "description": "Te teletransportaron temporalmente a otro sitio.",
-  "icon": "compass",
-  "svg": "/img/302.svg",
-  "png": "/img/302.png"
- },
- {
-  "code": 304,
-  "name": "Not Modified",
-  "description": "Nada cambió: el reloj marca la misma hora. Usa tu caché.",
-  "icon": "clock",
-  "svg": "/img/304.svg",
-  "png": "/img/304.png"
- },
- {
-  "code": 307,
-  "name": "Temporary Redirect",
-  "description": "Portal temporal: mantén el mismo método.",
-  "icon": "map",
-  "svg": "/img/307.svg",
-  "png": "/img/307.png"
- },
- {
-  "code": 308,
-  "name": "Permanent Redirect",
-  "description": "Portal permanente: mantén el mismo método.",
-  "icon": "sign",
-  "svg": "/img/308.svg",
-  "png": "/img/308.png"
- },
- {
-  "code": 400,
-  "name": "Bad Request",
-  "description": "Receta inválida: esa petición no se puede craftear.",
-  "icon": "barrier",
-  "svg": "/img/400.svg",
-  "png": "/img/400.png"
- },
- {
-  "code": 401,
-  "name": "Unauthorized",
-  "description": "Necesitas la llave correcta para abrir esto.",
-  "icon": "key",
-  "svg": "/img/401.svg",
-  "png": "/img/401.png"
- },
- {
-  "code": 403,
-  "name": "Forbidden",
-  "description": "Es bedrock: sabes dónde está, pero no puedes romperlo.",
-  "icon": "bedrock",
-  "svg": "/img/403.svg",
-  "png": "/img/403.png"
- },
- {
-  "code": 404,
-  "name": "Not Found",
-  "description": "Textura no encontrada: el clásico morado y negro.",
-  "icon": "missing",
-  "svg": "/img/404.svg",
-  "png": "/img/404.png"
- },
- {
-  "code": 405,
-  "name": "Method Not Allowed",
-  "description": "Eso no se puede hacer con ese método (ni con esa herramienta).",
-  "icon": "lever",
-  "svg": "/img/405.svg",
-  "png": "/img/405.png"
- },
- {
-  "code": 408,
-  "name": "Request Timeout",
-  "description": "Te quedaste AFK y el servidor te echó.",
-  "icon": "bed",
-  "svg": "/img/408.svg",
-  "png": "/img/408.png"
- },
- {
-  "code": 409,
-  "name": "Conflict",
-  "description": "Dos jugadores intentaron poner un bloque en el mismo sitio.",
-  "icon": "tnt",
-  "svg": "/img/409.svg",
-  "png": "/img/409.png"
- },
- {
-  "code": 410,
-  "name": "Gone",
-  "description": "Desapareció en el Vacío del End. No vuelve.",
-  "icon": "eyes",
-  "svg": "/img/410.svg",
-  "png": "/img/410.png"
- },
- {
-  "code": 413,
-  "name": "Payload Too Large",
-  "description": "Demasiado peso: esa carga es un yunque.",
-  "icon": "anvil",
-  "svg": "/img/413.svg",
-  "png": "/img/413.png"
- },
- {
-  "code": 418,
-  "name": "I’m a teapot",
-  "description": "Soy un caldero, no puedo preparar café.",
-  "icon": "cauldron",
-  "svg": "/img/418.svg",
-  "png": "/img/418.png"
- },
- {
-  "code": 429,
-  "name": "Too Many Requests",
-  "description": "Demasiados mobs a la vez: ¡para el spam!",
-  "icon": "skeleton",
-  "svg": "/img/429.svg",
-  "png": "/img/429.png"
- },
- {
-  "code": 451,
-  "name": "Unavailable For Legal Reasons",
-  "description": "Zona protegida por razones legales.",
-  "icon": "door",
-  "svg": "/img/451.svg",
-  "png": "/img/451.png"
- },
- {
-  "code": 500,
-  "name": "Internal Server Error",
-  "description": "¡Un creeper explotó dentro del servidor!",
-  "icon": "creeper",
-  "svg": "/img/500.svg",
-  "png": "/img/500.png"
- },
- {
-  "code": 501,
-  "name": "Not Implemented",
-  "description": "Esa función aún no existe en esta versión del juego.",
-  "icon": "command",
-  "svg": "/img/501.svg",
-  "png": "/img/501.png"
- },
- {
-  "code": 502,
-  "name": "Bad Gateway",
-  "description": "El minecart descarriló a mitad del túnel.",
-  "icon": "minecart",
-  "svg": "/img/502.svg",
-  "png": "/img/502.png"
- },
- {
-  "code": 503,
-  "name": "Service Unavailable",
-  "description": "El aldeano no tiene stock ahora. Vuelve luego.",
-  "icon": "villager",
-  "svg": "/img/503.svg",
-  "png": "/img/503.png"
- },
- {
-  "code": 504,
-  "name": "Gateway Timeout",
-  "description": "Te quedaste atrapado en una telaraña esperando respuesta.",
-  "icon": "cobweb",
-  "svg": "/img/504.svg",
-  "png": "/img/504.png"
- },
- {
-  "code": 507,
-  "name": "Insufficient Storage",
-  "description": "Se acabó el espacio en los cofres.",
-  "icon": "enderchest",
-  "svg": "/img/507.svg",
-  "png": "/img/507.png"
- }
+  {
+    "code": 100,
+    "name": "Continue",
+    "description": "Sigue adelante: la antorcha ilumina el camino, envía el resto.",
+    "icon": "torch",
+    "svg": "/img/100.svg",
+    "png": "/img/100.png"
+  },
+  {
+    "code": 101,
+    "name": "Switching Protocols",
+    "description": "Cambiando de dimensión… sujétate fuerte.",
+    "icon": "pearl",
+    "svg": "/img/101.svg",
+    "png": "/img/101.png"
+  },
+  {
+    "code": 200,
+    "name": "OK",
+    "description": "Cofre abierto y todo en orden. ¡Loot conseguido!",
+    "icon": "chest",
+    "svg": "/img/200.svg",
+    "png": "/img/200.png"
+  },
+  {
+    "code": 201,
+    "name": "Created",
+    "description": "Has colocado un bloque nuevo. Recurso creado.",
+    "icon": "crafting",
+    "svg": "/img/201.svg",
+    "png": "/img/201.png"
+  },
+  {
+    "code": 202,
+    "name": "Accepted",
+    "description": "Tu petición fue aceptada y se está crafteando.",
+    "icon": "emerald",
+    "svg": "/img/202.svg",
+    "png": "/img/202.png"
+  },
+  {
+    "code": 204,
+    "name": "No Content",
+    "description": "Todo bien, pero el cofre está vacío.",
+    "icon": "bucket",
+    "svg": "/img/204.svg",
+    "png": "/img/204.png"
+  },
+  {
+    "code": 206,
+    "name": "Partial Content",
+    "description": "Solo recibiste parte del botín.",
+    "icon": "bread",
+    "svg": "/img/206.svg",
+    "png": "/img/206.png"
+  },
+  {
+    "code": 301,
+    "name": "Moved Permanently",
+    "description": "El recurso ahora vive en otra dimensión, para siempre.",
+    "icon": "portal",
+    "svg": "/img/301.svg",
+    "png": "/img/301.png"
+  },
+  {
+    "code": 302,
+    "name": "Found",
+    "description": "Te teletransportaron temporalmente a otro sitio.",
+    "icon": "compass",
+    "svg": "/img/302.svg",
+    "png": "/img/302.png"
+  },
+  {
+    "code": 304,
+    "name": "Not Modified",
+    "description": "Nada cambió: el reloj marca la misma hora. Usa tu caché.",
+    "icon": "clock",
+    "svg": "/img/304.svg",
+    "png": "/img/304.png"
+  },
+  {
+    "code": 307,
+    "name": "Temporary Redirect",
+    "description": "Portal temporal: mantén el mismo método.",
+    "icon": "map",
+    "svg": "/img/307.svg",
+    "png": "/img/307.png"
+  },
+  {
+    "code": 308,
+    "name": "Permanent Redirect",
+    "description": "Portal permanente: mantén el mismo método.",
+    "icon": "sign",
+    "svg": "/img/308.svg",
+    "png": "/img/308.png"
+  },
+  {
+    "code": 400,
+    "name": "Bad Request",
+    "description": "Receta inválida: esa petición no se puede craftear.",
+    "icon": "barrier",
+    "svg": "/img/400.svg",
+    "png": "/img/400.png"
+  },
+  {
+    "code": 401,
+    "name": "Unauthorized",
+    "description": "Necesitas la llave correcta para abrir esto.",
+    "icon": "key",
+    "svg": "/img/401.svg",
+    "png": "/img/401.png"
+  },
+  {
+    "code": 403,
+    "name": "Forbidden",
+    "description": "Es bedrock: sabes dónde está, pero no puedes romperlo.",
+    "icon": "bedrock",
+    "svg": "/img/403.svg",
+    "png": "/img/403.png"
+  },
+  {
+    "code": 404,
+    "name": "Not Found",
+    "description": "Textura no encontrada: el clásico morado y negro.",
+    "icon": "missing",
+    "svg": "/img/404.svg",
+    "png": "/img/404.png"
+  },
+  {
+    "code": 405,
+    "name": "Method Not Allowed",
+    "description": "Eso no se puede hacer con ese método (ni con esa herramienta).",
+    "icon": "lever",
+    "svg": "/img/405.svg",
+    "png": "/img/405.png"
+  },
+  {
+    "code": 408,
+    "name": "Request Timeout",
+    "description": "Te quedaste AFK y el servidor te echó.",
+    "icon": "bed",
+    "svg": "/img/408.svg",
+    "png": "/img/408.png"
+  },
+  {
+    "code": 409,
+    "name": "Conflict",
+    "description": "Dos jugadores intentaron poner un bloque en el mismo sitio.",
+    "icon": "tnt",
+    "svg": "/img/409.svg",
+    "png": "/img/409.png"
+  },
+  {
+    "code": 410,
+    "name": "Gone",
+    "description": "Desapareció en el Vacío del End. No vuelve.",
+    "icon": "eyes",
+    "svg": "/img/410.svg",
+    "png": "/img/410.png"
+  },
+  {
+    "code": 413,
+    "name": "Payload Too Large",
+    "description": "Demasiado peso: esa carga es un yunque.",
+    "icon": "anvil",
+    "svg": "/img/413.svg",
+    "png": "/img/413.png"
+  },
+  {
+    "code": 418,
+    "name": "I’m a teapot",
+    "description": "Soy un caldero, no puedo preparar café.",
+    "icon": "cauldron",
+    "svg": "/img/418.svg",
+    "png": "/img/418.png"
+  },
+  {
+    "code": 429,
+    "name": "Too Many Requests",
+    "description": "Demasiados mobs a la vez: ¡para el spam!",
+    "icon": "skeleton",
+    "svg": "/img/429.svg",
+    "png": "/img/429.png"
+  },
+  {
+    "code": 451,
+    "name": "Unavailable For Legal Reasons",
+    "description": "Zona protegida por razones legales.",
+    "icon": "door",
+    "svg": "/img/451.svg",
+    "png": "/img/451.png"
+  },
+  {
+    "code": 500,
+    "name": "Internal Server Error",
+    "description": "¡Un creeper explotó dentro del servidor!",
+    "icon": "creeper",
+    "svg": "/img/500.svg",
+    "png": "/img/500.png"
+  },
+  {
+    "code": 501,
+    "name": "Not Implemented",
+    "description": "Esa función aún no existe en esta versión del juego.",
+    "icon": "command",
+    "svg": "/img/501.svg",
+    "png": "/img/501.png"
+  },
+  {
+    "code": 502,
+    "name": "Bad Gateway",
+    "description": "El minecart descarriló a mitad del túnel.",
+    "icon": "minecart",
+    "svg": "/img/502.svg",
+    "png": "/img/502.png"
+  },
+  {
+    "code": 503,
+    "name": "Service Unavailable",
+    "description": "El aldeano no tiene stock ahora. Vuelve luego.",
+    "icon": "villager",
+    "svg": "/img/503.svg",
+    "png": "/img/503.png"
+  },
+  {
+    "code": 504,
+    "name": "Gateway Timeout",
+    "description": "Te quedaste atrapado en una telaraña esperando respuesta.",
+    "icon": "cobweb",
+    "svg": "/img/504.svg",
+    "png": "/img/504.png"
+  },
+  {
+    "code": 507,
+    "name": "Insufficient Storage",
+    "description": "Se acabó el espacio en los cofres.",
+    "icon": "enderchest",
+    "svg": "/img/507.svg",
+    "png": "/img/507.png"
+  }
 ]
